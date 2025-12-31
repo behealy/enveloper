@@ -60,7 +60,7 @@ class EnvelopePDFGenerator:
         x: float,
         y: float,
         font_size: int,
-        alignment
+        alignment: str | None = None
     ) -> None:
         """
         Draw an address on the canvas.
@@ -205,6 +205,7 @@ class EnvelopePDFGenerator:
                 return_x,
                 return_y,
                 self.config.font.return_address_size,
+                "center"
             )
 
             # Draw recipient address
@@ -215,6 +216,7 @@ class EnvelopePDFGenerator:
                 recipient_x,
                 recipient_y,
                 self.config.font.recipient_address_size,
+                "center"
             )
 
             # Create new page for next envelope
