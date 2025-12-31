@@ -1,0 +1,23 @@
+[project]
+name = "envelope-printer"
+version = "0.1.0"
+description = "Generate printable envelope PDFs from contact lists"
+readme = "README.md"
+authors = [
+    { name = "Brendan Healy", email = "brendanehealy@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.3.1",
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.3",
+    "pyyaml>=6.0.3",
+    "reportlab>=4.4.7",
+]
+
+[project.scripts]
+envelope-printer = "envelope_printer.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8.0,<0.9"]
+build-backend = "uv_build"
