@@ -52,6 +52,40 @@ class EnvelopePDFGenerator:
 
         # Use built-in font
         return self.config.font.family
+    
+    def _draw_address_centered(
+        self,
+        c: canvas.Canvas,
+        address_lines: list[str],
+        x: float,
+        y: float,
+        font_size: int,
+    ) -> None:
+        """
+        Draw an address on the canvas.
+
+        Args:
+            c: Canvas to draw on
+            address_lines: List of address lines
+            x: X coordinate (in points)
+            y: Y coordinate (in points)
+            font_size: Font size
+        """
+        c.setFont(self.font_name, font_size)
+        xoff = x
+        maxwidth = 0
+        offsets = []
+        for line in address_lines:
+            offsets.append(c.stringWidth(line, self.font_name, font_size))
+        maxwidth = max(*offsets)
+        # xoff = x + maxwidth/2.0
+        print(x, maxwidth, xoff)
+
+        # Draw each line of the address
+        line_height = font_size + 5
+        for i, line in enumerate(address_lines):
+            yoff = y - (i * line_height)
+            c.drawCentredString(xoff, yoff, line)
 
     def _draw_address(
         self,
@@ -72,13 +106,26 @@ class EnvelopePDFGenerator:
             y: Y coordinate (in points)
             font_size: Font size
         """
+       
         c.setFont(self.font_name, font_size)
+        xoff = x
+        maxwidth = 0
+        if alignment == "center":
+            offsets = []
+            for line in address_lines:
+                offsets.append(c.stringWidth(line, self.font_name, font_size))
+            maxwidth = max(*offsets)
+            xoff = x + maxwidth/2.0
+            print(x, maxwidth, xoff)
 
         # Draw each line of the address
-        line_height = font_size + 2
+        line_height = font_size + 4
         for i, line in enumerate(address_lines):
+            yoff = y - (i * line_height)
             if alignment == "center":
-                c.drawCentredString(x, y - (i * line_height), line)
+                # c.rect(x=xoff, y=yoff, width=maxwidth, height=50, stroke=3, fill=0)
+                # c.line(xoff, yoff, xoff+maxwidth, yoff)
+                c.drawCentredString(xoff, yoff, line)
             else:
                 c.drawString(x, y - (i * line_height), line)
 
@@ -210,13 +257,12 @@ class EnvelopePDFGenerator:
 
             # Draw recipient address
             recipient_lines = self._format_recipient_address(row)
-            self._draw_address(
+            self._draw_address_centered(
                 c,
                 recipient_lines,
                 recipient_x,
                 recipient_y,
-                self.config.font.recipient_address_size,
-                "center"
+                self.config.font.recipient_address_size
             )
 
             # Create new page for next envelope

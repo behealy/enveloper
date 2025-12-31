@@ -13,3 +13,5 @@ wheels/
 *.pdf
 config.yaml
 sample_contacts.csv
+
+*.csv
